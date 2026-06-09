@@ -20,6 +20,11 @@ export const statisticsApi = {
   category: (params) => http.get('/statistics/category', { params }),
 }
 
+export const dashboardApi = {
+  personal: () => http.get('/dashboard/personal'),
+  admin: () => http.get('/dashboard/admin'),
+}
+
 export const exportApi = {
   excel: (data) =>
     http.post('/export/excel', data, { responseType: 'blob' }).then((res) => res),

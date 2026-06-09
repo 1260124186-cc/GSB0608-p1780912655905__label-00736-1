@@ -15,6 +15,10 @@
         active-text-color="#409eff"
         class="side-menu"
       >
+        <el-menu-item index="/dashboard">
+          <el-icon><Odometer /></el-icon>
+          <template #title>仪表盘</template>
+        </el-menu-item>
         <el-menu-item index="/workload">
           <el-icon><Edit /></el-icon>
           <template #title>工作量录入</template>
