@@ -28,7 +28,7 @@ CREATE TABLE workload_records (
     week_start_date DATE NOT NULL COMMENT '周起始日期(周一)',
     year INT NOT NULL COMMENT '年份',
     week_number INT NOT NULL COMMENT '第几周',
-    status VARCHAR(20) NOT NULL DEFAULT 'draft' COMMENT '状态: draft/submitted',
+    status VARCHAR(20) NOT NULL DEFAULT 'draft' COMMENT '状态: draft/submitted/approved',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uk_user_week (user_id, year, week_number),
@@ -88,5 +88,17 @@ CREATE TABLE operation_logs (
     INDEX idx_created (created_at),
     CONSTRAINT fk_log_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB COMMENT='操作日志表';
+
+-- 仪表盘卡片配置表
+CREATE TABLE dashboard_card_configs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL COMMENT '用户ID',
+    card_key VARCHAR(50) NOT NULL COMMENT '卡片标识',
+    visible TINYINT(1) NOT NULL DEFAULT 1 COMMENT '是否可见',
+    sort_order INT NOT NULL DEFAULT 0 COMMENT '排序序号',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_user_card (user_id, card_key),
+    CONSTRAINT fk_card_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB COMMENT='仪表盘卡片配置表';
 
 -- 默认管理员由后端首次启动时自动创建 (admin / admin123)
