@@ -55,7 +55,7 @@ class WorkloadUpdateRequest(BaseModel):
     jira: Optional[JiraRecordSchema] = None
     acceptance: Optional[AcceptanceRecordSchema] = None
     reports: Optional[List[ReportRecordSchema]] = Field(default_factory=list)
-    status: Optional[str] = Field(None, pattern="^(draft|submitted)$")
+    status: Optional[str] = Field(None, pattern="^(draft|submitted|approved)$")
 
 
 # ---- 工作量响应 ----
