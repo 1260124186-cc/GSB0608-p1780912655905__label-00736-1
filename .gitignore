@@ -1,0 +1,49 @@
+# ===== Python / Backend =====
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/logs/
+backend/.env
+
+# ===== Node / Frontend =====
+node_modules/
+frontend-admin/dist/
+frontend-admin/.env
+frontend-admin/.env.local
+frontend-admin/.env.*.local
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===== Docker =====
+mysql_data/
+
+# ===== Logs =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
