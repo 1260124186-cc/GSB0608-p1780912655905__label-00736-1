@@ -32,3 +32,8 @@ export const userApi = {
   update: (id, data) => http.put(`/users/${id}`, data),
   toggleStatus: (id) => http.put(`/users/${id}/status`),
 }
+
+export const dashboardApi = {
+  personal: () => http.get('/dashboard/personal'),
+  admin: () => http.get('/dashboard/admin'),
+}
