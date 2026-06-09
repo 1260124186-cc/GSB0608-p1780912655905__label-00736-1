@@ -14,6 +14,7 @@ from app.api.workloads import router as workload_router
 from app.api.statistics import router as statistics_router
 from app.api.export import router as export_router
 from app.api.users import router as users_router
+from app.api.dashboard import router as dashboard_router
 
 # 确保所有模型被导入以便 create_all 能识别
 from app.models import *  # noqa
@@ -78,6 +79,7 @@ app.include_router(workload_router)
 app.include_router(statistics_router)
 app.include_router(export_router)
 app.include_router(users_router)
+app.include_router(dashboard_router)
 
 
 @app.get("/api/health", tags=["健康检查"])
